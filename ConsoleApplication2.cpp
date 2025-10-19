@@ -5,10 +5,33 @@
 #include"Matrice.h"
 int main()
 {
-	int n;
+	int n,i;
 	cout << "donner taille n du tableau :" << endl;
 	cin >> n;
-	Matrice * T= new Matrice[n];
+
+	Matrice** M3 = new Matrice * [n];
+for( i=0;i<n;i++)
+	M3[i] = new Matrice();
+
+for ( i = 0;i < n;i++) {
+	cout << "remplissage de Matrice[" << i << "]:" << endl;
+	M3[i]->remplisser();
+}
+
+for ( i = 0;i < n;i++) {
+		cout << "M3[" << i << "]=" << endl;
+		M3[i]->afficher();
+}
+
+for (i = 0;i < n;i++) {
+	delete M3[i];
+	M3[i] = nullptr;
+}
+delete[] M3;
+M3 = nullptr;
+
+	//allocation dynamique d'un tableau d'objets de type Matrice
+	/*Matrice * T= new Matrice[n];
 	for (int i = 0;i < n;i++) {
 		cout << "remplissage de Matrice[" << i << "]:" << endl;
 		T[i].remplisser();
@@ -18,16 +41,10 @@ int main()
 		T[i].afficher();
 	}
 	delete[] T;
-
+*/
 }
 
 
-
-
-	/*delete M1; 
-	M1 = nullptr;
-	allocation dynamique il faut liberer l'espace et en plus rendre l'eplacement null bonne pratique
-	*/
 
 
 
